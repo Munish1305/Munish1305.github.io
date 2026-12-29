@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Munish Prajapati | WordPress Developer</title>
+<meta name="description" content="Munish Prajapati, WordPress developer in Ahmedabad building custom Gutenberg blocks, themes, plugins and WooCommerce stores.">
+<meta name="theme-color" content="#ff9bd2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10331f;--paper:#fff;--pink:#ff9bd2;--tomato:#ff7452;--butter:#ffe45c;--sky:#8fd3ff;--mint:#9df0b5;
+  --display:"Unbounded","Arial Black",sans-serif;--body:"Familjen Grotesk",system-ui,sans-serif;
+  --line:2.5px solid var(--ink);--gap:clamp(16px,4vw,48px)
+}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 18px/1.5 var(--body);overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:12px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gap)}
+
+nav{position:fixed;z-index:50;top:14px;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+nav div{pointer-events:auto;display:flex;gap:2px;padding:5px;background:var(--paper);border:var(--line);border-radius:99px}
+nav a{padding:8px 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:16px;transition:background .2s}
+nav a:hover{background:var(--butter)}
+@media(max-width:480px){nav a{padding:8px 11px;font-size:15px}}
+
+.hero{position:relative;min-height:100svh;background:var(--pink);border-bottom:var(--line);overflow:hidden;display:flex;flex-direction:column}
+.hero .wrap{width:100%;padding-top:clamp(92px,12.5vh,140px)}
+.hero h1{font-weight:800;font-size:clamp(38px,7.6vw,116px)}
+.hero h1 .w{display:inline-block}
+.hero .lead{max-width:33em;margin-top:26px;font-size:clamp(18px,1.6vw,22px)}
+.toy{position:relative;flex:1;min-height:240px;margin-top:16px}
+.blk{position:absolute;display:block;padding:.62em 1em;border:var(--line);border-radius:14px;font:600 clamp(14px,1.75vw,24px)/1 var(--display);letter-spacing:-.03em;white-space:nowrap;cursor:grab;user-select:none;touch-action:none}
+.blk.round{border-radius:99px}
+.hint{position:absolute;right:var(--gap);top:0;font-weight:600;font-size:16px}
+.no-motion .hint{display:none}
+@media(max-width:600px){.toy .blk:nth-of-type(3){bottom:27%!important}.toy .blk:nth-of-type(5){bottom:2%!important;left:52%!important}}
+
+.tape{background:var(--butter);border-bottom:var(--line);overflow:hidden;white-space:nowrap}
+.tape div{display:inline-flex;will-change:transform}
+.tape span{font:600 clamp(18px,2.2vw,30px)/1 var(--display);letter-spacing:-.03em;padding:18px 0}
+.tape span::after{content:"";display:inline-block;width:.62em;height:.62em;margin:0 .8em;background:var(--tomato);border:var(--line);border-radius:4px;transform:rotate(12deg)}
+
+section{padding:clamp(80px,11vw,150px) 0}
+h2{font-weight:800;font-size:clamp(34px,5.6vw,80px)}
+.sub{margin-top:18px;max-width:36em}
+
+.cards{margin-top:clamp(36px,5vw,64px);display:grid;gap:26px}
+.card{display:grid;grid-template-columns:1.1fr 1fr;border:var(--line);border-radius:30px;overflow:hidden;transform-origin:50% 0}
+.card .txt{padding:clamp(24px,3.6vw,52px);display:flex;flex-direction:column;gap:18px;justify-content:center}
+.card h3{font-weight:800;font-size:clamp(25px,3.1vw,44px)}
+.card p{font-size:clamp(17px,1.35vw,20px);max-width:32em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.tags li{padding:4px 13px;border:2px solid var(--ink);border-radius:99px;font-size:15px;font-weight:600;background:var(--paper)}
+.art{background:var(--paper);border-left:var(--line);min-height:380px;display:grid;place-items:center;padding:24px}
+.art svg{width:100%;max-width:430px;height:auto;overflow:visible}
+.art svg *{vector-effect:non-scaling-stroke}
+.s{stroke:var(--ink);stroke-width:2.5}
+@media(max-width:800px){.card{grid-template-columns:1fr}.art{border-left:0;border-top:var(--line);min-height:0}.art svg{max-width:320px}}
+@media(min-width:801px) and (min-height:640px){.card{position:sticky;top:90px}}
+
+.exp{background:var(--sky);border-block:var(--line)}
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px 48px;padding:36px 0;border-top:var(--line)}
+.role:first-of-type{margin-top:48px}
+.role:last-child{padding-bottom:0}
+.role h3{font-weight:800;font-size:clamp(22px,2.4vw,34px)}
+.role .when{margin-top:12px;font-weight:600}
+.role ul{padding-left:1.1em;display:grid;gap:10px}
+.role li::marker{color:var(--ink)}
+@media(max-width:800px){.role{grid-template-columns:1fr}}
+
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:48px}
+.kit div{border:var(--line);border-radius:26px;padding:clamp(22px,3vw,38px)}
+.kit h3{font-weight:800;font-size:clamp(21px,2.1vw,30px);margin-bottom:12px}
+@media(max-width:700px){.kit{grid-template-columns:1fr}}
+
+.contact{background:var(--tomato);border-top:var(--line);padding-bottom:40px}
+.mail{display:inline-block;margin-top:36px;padding:.8em 1.2em;max-width:100%;border:var(--line);border-radius:99px;background:var(--paper);font:600 clamp(13px,2.4vw,32px)/1.1 var(--display);letter-spacing:-.04em;text-decoration:none;transition:background .2s}
+.mail:hover{background:var(--butter)}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:32px;font-weight:600;font-size:20px}
+.links a{text-underline-offset:5px;text-decoration-thickness:2.5px;padding:6px 0}
+.links a:hover{text-decoration-style:wavy}
+.foot{margin-top:clamp(70px,10vw,130px);font-size:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+<div class="wrap">
+<h1><span class="w">Hi,</span> <span class="w">I’m</span> <span class="w">Munish.</span> <span class="w">I</span> <span class="w">build</span> <span class="w">WordPress</span> <span class="w">block</span> <span class="w">by</span> <span class="w">block.</span></h1>
+<p class="lead">WordPress developer at 7Span in Ahmedabad, India. I turn Figma designs into custom Gutenberg blocks, themes, plugins and WooCommerce stores.</p>
+</div>
+<div class="toy" aria-hidden="true">
+<span class="hint">Go on, throw them around</span>
+<span class="blk" style="left:4%;bottom:12%;background:var(--butter);--r:-5deg">Gutenberg</span>
+<span class="blk round" style="left:27%;bottom:7%;background:var(--sky);--r:3deg">PHP</span>
+<span class="blk" style="left:42%;bottom:14%;background:var(--tomato);--r:-3deg">React.js</span>
+<span class="blk round" style="left:66%;bottom:6%;background:var(--mint);--r:4deg">WooCommerce</span>
+<span class="blk" style="left:12%;bottom:45%;background:var(--paper);--r:6deg">theme.json</span>
+<span class="blk round" style="left:52%;bottom:42%;background:var(--butter);--r:-7deg">GSAP</span>
+<span class="blk" style="left:74%;bottom:39%;background:var(--sky);--r:5deg">ACF</span>
+</div>
+</header>
+
+<div class="tape" aria-hidden="true"><div><span>Custom blocks</span><span>Block themes</span><span>Plugins</span><span>WooCommerce</span><span>Search and filters</span><span>GSAP motion</span><span>n8n automation</span></div></div>
+
+<main>
+<section id="projects"><div class="wrap">
+<h2>Stuff I’ve worked on</h2>
+<p class="sub">Work delivered as part of the 7Span team. Client names are withheld for confidentiality.</p>
+<div class="cards">
+
+<article class="card" style="background:var(--butter)"><div class="txt"><h3>Manufacturing brand website</h3>
+<p>A brand website for a manufacturing company. As back-end developer, I built independent custom Gutenberg blocks that match the Figma design and the client’s requirements, with a focus on performance and responsive layouts.</p>
+<ul class="tags"><li>Gutenberg</li><li>PHP</li><li>React</li></ul></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 400 300" fill="none"><g class="s" data-art="blocks"><rect x="20" y="20" width="360" height="90" rx="14" fill="#ff9bd2"/><rect x="20" y="124" width="172" height="156" rx="14" fill="#8fd3ff"/><rect x="206" y="124" width="174" height="70" rx="14" fill="#ff7452"/><rect x="206" y="208" width="174" height="72" rx="14" fill="#9df0b5"/></g></svg></div></article>
+
+<article class="card" style="background:var(--mint)"><div class="txt"><h3>Property services website</h3>
+<p>A website for a property advisory business, with landing sections designed to turn visitors into enquiries. I worked on the front end and back end from Figma, and wrote the custom search and filter features.</p>
+<ul class="tags"><li>Gutenberg</li><li>PHP</li></ul></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 400 300" fill="none"><g class="s"><rect x="20" y="20" width="108" height="42" rx="21" fill="#ffe45c"/><rect x="142" y="20" width="108" height="42" rx="21" fill="#fff"/><rect x="264" y="20" width="108" height="42" rx="21" fill="#fff"/><g data-art="filter"><path d="M20 280V160l53-42 53 42v120z" fill="#ff9bd2"/><path d="M147 280V160l53-42 53 42v120z" fill="#8fd3ff"/><path d="M274 280V160l53-42 53 42v120z" fill="#ff7452"/></g></g></svg></div></article>
+
+<article class="card" style="background:var(--pink)"><div class="txt"><h3>Industry information portal</h3>
+<p>A content portal for a specialist industry. I worked on the front end and back end, building dynamic templates with ACF and Elementor, plus custom-coded search and filtering to help visitors find information.</p>
+<ul class="tags"><li>Elementor</li><li>ACF</li><li>PHP</li></ul></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 400 300" fill="none"><g class="s"><g data-art="rows"><rect x="20" y="30" width="360" height="50" rx="12" fill="#8fd3ff"/><rect x="20" y="94" width="290" height="50" rx="12" fill="#ffe45c"/><rect x="20" y="158" width="330" height="50" rx="12" fill="#9df0b5"/><rect x="20" y="222" width="240" height="50" rx="12" fill="#ff9bd2"/></g><g data-art="lens"><circle cx="290" cy="150" r="56" fill="#fff" fill-opacity=".75"/><path d="m331 191 44 44" stroke-width="12" style="stroke-width:12;stroke-linecap:round"/></g></g></svg></div></article>
+
+<article class="card" style="background:var(--sky)"><div class="txt"><h3>Infrastructure company website</h3>
+<p>A corporate website for an infrastructure business. I built responsive WordPress pages from Figma and developed GSAP animations to match the motion in the design.</p>
+<ul class="tags"><li>Elementor</li><li>GSAP</li><li>PHP</li></ul></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 400 300" fill="none"><g class="s"><path d="M20 200c0 0 60-130 180-130s180 130 180 130" stroke-dasharray="9 9"/><path d="M10 226h380M60 226v54M200 226v54M340 226v54"/><rect x="164" y="40" width="72" height="60" rx="14" fill="#ff7452" data-art="ride"/></g></svg></div></article>
+
+<article class="card" style="background:var(--tomato)"><div class="txt"><h3>E-commerce store</h3>
+<p>An online store built on WooCommerce. I handled the back-end work: store setup, Stripe payments, shipping, and the email marketing integration.</p>
+<ul class="tags"><li>WooCommerce</li><li>Stripe</li></ul></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 400 300" fill="none"><g class="s"><g data-art="drop"><rect x="118" y="70" width="62" height="90" rx="10" fill="#8fd3ff"/><circle cx="222" cy="112" r="36" fill="#ff9bd2"/><rect x="262" y="84" width="54" height="76" rx="10" fill="#9df0b5"/></g><path d="M30 50h40l34 160h232l34-116" stroke-linejoin="round" stroke-linecap="round" style="stroke-width:7"/><path d="M92 150h260l-16 60H104z" fill="#ffe45c"/><circle cx="142" cy="256" r="20" fill="#fff"/><circle cx="302" cy="256" r="20" fill="#fff"/></g></svg></div></article>
+</div>
+</div></section>
+
+<section id="experience" class="exp"><div class="wrap">
+<h2>Where I’ve been</h2>
+<div class="role"><div><h3>Assistant Software Engineer</h3><p class="when">7Span, Ahmedabad<br>Sep 2024 – Present</p></div>
+<ul><li>Convert Figma designs into custom WordPress themes, plugins and Gutenberg blocks.</li><li>Build block patterns and manage global styles through theme.json.</li><li>Set up WooCommerce stores end to end: Stripe payments, shipping and Omnisend marketing.</li><li>Build n8n automation workflows that reduce repetitive manual work for internal teams.</li></ul></div>
+<div class="role"><div><h3>WordPress Intern</h3><p class="when">7Span, Ahmedabad<br>Jan 2024 – Jul 2024</p></div>
+<ul><li>Built Gutenberg blocks and Elementor layouts on live client projects, working with WooCommerce and ACF.</li></ul></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>What I build with</h2>
+<div class="kit">
+<div style="background:var(--pink)"><h3>Core WordPress</h3><p>Gutenberg custom blocks (React), block patterns, theme.json, block themes, custom themes and plugins, custom post types, ACF, WooCommerce, WP-CLI</p></div>
+<div style="background:var(--butter)"><h3>Front end</h3><p>JavaScript, React.js, GSAP, jQuery, HTML5, CSS3, Tailwind CSS, Bootstrap, responsive design</p></div>
+<div style="background:var(--mint)"><h3>Back end</h3><p>PHP, REST APIs, MySQL, Stripe integration, custom search and filtering</p></div>
+<div style="background:var(--sky)"><h3>Tools</h3><p>Git, GitHub, WP-CLI, VS Code, Figma, n8n, Omnisend</p></div>
+</div></div></section>
+</main>
+
+<footer id="contact" class="contact" style="padding-top:clamp(80px,11vw,150px)"><div class="wrap">
+<h2>Let’s talk WordPress</h2>
+<a class="mail" href="mailto:prajapatimunish013@gmail.com">prajapatimunish013@gmail.com</a>
+<div class="links"><a href="https://www.linkedin.com/in/munish-prajapati" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Munish1305" target="_blank" rel="noopener">GitHub</a><a href="https://profiles.wordpress.org/munishprajapati/" target="_blank" rel="noopener">WordPress.org</a></div>
+<p class="foot">© 2026 Munish Prajapati</p>
+</div></footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/Draggable.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement;
+  // Without GSAP or with reduced motion, the page simply stays static and fully visible.
+  var blks=document.querySelectorAll('.blk');
+  blks.forEach(function(b){b.style.transform='rotate('+b.style.getPropertyValue('--r')+')'});
+  if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion: reduce)').matches){root.classList.add('no-motion');return}
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Draggable)gsap.registerPlugin(Draggable);
+
+  // Hero: words pop up, then the blocks drop in
+  gsap.from('.hero .w',{yPercent:70,rotation:7,autoAlpha:0,duration:.7,stagger:.05,ease:'back.out(1.8)'});
+  gsap.from('.lead',{y:24,autoAlpha:0,duration:.6,delay:.45});
+  gsap.from('.blk',{y:function(){return -innerHeight},rotation:function(){return gsap.utils.random(-120,120)},duration:1.3,delay:.35,stagger:.09,ease:'bounce.out',onComplete:play});
+  gsap.from('.hint',{autoAlpha:0,duration:.5,delay:2});
+
+  function play(){
+    if(!window.Draggable)return;
+    blks.forEach(function(b){
+      var px=0,py=0,vx=0,vy=0;
+      Draggable.create(b,{type:'x,y',bounds:'.hero',zIndexBoost:true,
+        onPress:function(){gsap.killTweensOf(b);px=this.x;py=this.y;vx=vy=0;gsap.to(b,{scale:1.12,duration:.15})},
+        onDrag:function(){vx=this.x-px;vy=this.y-py;px=this.x;py=this.y},
+        onRelease:function(){
+          var d=this,go=gsap.utils.clamp;
+          gsap.to(b,{scale:1,rotation:'+='+go(-40,40,vx*2),duration:.8,ease:'elastic.out(1,.5)'});
+          if(this.isDragging||vx||vy)gsap.to(b,{x:go(d.minX,d.maxX,d.x+vx*9),y:go(d.minY,d.maxY,d.y+vy*9),duration:.8,ease:'power3.out',onComplete:function(){d.update()}});
+        }});
+    });
+  }
+
+  // Tape: loops, and speeds up with scroll
+  var tape=document.querySelector('.tape div'),half=tape.innerHTML;
+  tape.innerHTML=half+half+half+half;
+  var run=gsap.to(tape,{xPercent:-25,duration:16,ease:'none',repeat:-1});
+  ScrollTrigger.create({onUpdate:function(s){
+    gsap.to(run,{timeScale:1+Math.min(Math.abs(s.getVelocity())/350,6),duration:.2,overwrite:true});
+    gsap.to(run,{timeScale:1,duration:1,delay:.25});
+  }});
+
+  // Headings
+  gsap.utils.toArray('h2').forEach(function(h){gsap.from(h,{y:50,rotation:-2,autoAlpha:0,duration:.7,ease:'back.out(1.7)',scrollTrigger:{trigger:h,start:'top 88%',once:true}})});
+
+  // Project cards: earlier cards shrink as the next slides over
+  var mm=gsap.matchMedia();
+  mm.add('(min-width:801px) and (min-height:640px)',function(){
+    var cards=gsap.utils.toArray('.card');
+    cards.slice(0,-1).forEach(function(c,i){gsap.to(c,{scale:.93,rotation:i%2?1.2:-1.2,ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top 90px',scrub:true}})});
+  });
+
+  // Each project illustration acts out its work
+  function art(n,make){var e=document.querySelector('[data-art="'+n+'"]');if(!e)return;var t=make(e);
+    ScrollTrigger.create({trigger:e.closest('.card'),start:'top 65%',end:'bottom top',onEnter:function(){t.play()},onLeave:function(){t.pause()},onEnterBack:function(){t.play()},onLeaveBack:function(){t.pause()}})}
+  art('blocks',function(e){return gsap.timeline({paused:true,repeat:-1,repeatDelay:1.8,yoyo:true}).from(e.children,{x:function(i){return [-70,-60,80,60][i]},y:function(i){return [-60,60,-30,80][i]},rotation:function(i){return [-10,14,12,-16][i]},transformOrigin:'50% 50%',duration:.9,stagger:.12,ease:'back.out(1.6)'})});
+  art('filter',function(e){return gsap.timeline({paused:true,repeat:-1,repeatDelay:.8}).to(e.children[1],{scale:0,transformOrigin:'50% 100%',duration:.4,ease:'back.in(1.7)'},.8).to(e.children[2],{x:-127,duration:.5,ease:'power3.inOut'},1.1).to(e.children[2],{x:0,duration:.5,ease:'power3.inOut'},2.8).to(e.children[1],{scale:1,duration:.5,ease:'back.out(1.9)'},3.1)});
+  art('lens',function(e){return gsap.timeline({paused:true,repeat:-1,yoyo:true,defaults:{duration:1.1,ease:'power2.inOut'}}).to(e,{x:-150,y:-70}).to(e,{x:-190,y:30}).to(e,{x:-20,y:50})});
+  art('ride',function(e){return gsap.fromTo(e,{x:-160,y:128,rotation:-46,transformOrigin:'50% 50%'},{keyframes:[{x:-90,y:35,rotation:-32,ease:'none'},{x:0,y:0,rotation:0,ease:'none'},{x:90,y:35,rotation:32,ease:'none'},{x:160,y:128,rotation:46,ease:'none'}],duration:2.4,repeat:-1,yoyo:true,repeatDelay:.3,ease:'power1.inOut',paused:true})});
+  art('drop',function(e){return gsap.timeline({paused:true,repeat:-1,repeatDelay:1.4}).from(e.children,{y:-150,autoAlpha:0,rotation:-25,transformOrigin:'50% 50%',duration:.8,stagger:.22,ease:'bounce.out'})});
+
+  gsap.utils.toArray('.role').forEach(function(r){gsap.from(r,{y:44,autoAlpha:0,duration:.6,scrollTrigger:{trigger:r,start:'top 88%',once:true}})});
+  gsap.from('.kit div',{y:70,rotation:function(i){return i%2?5:-5},autoAlpha:0,duration:.7,stagger:.09,ease:'back.out(1.6)',scrollTrigger:{trigger:'.kit',start:'top 82%',once:true}});
+
+  // Email button leans towards the cursor
+  var m=document.querySelector('.mail');
+  if(matchMedia('(hover:hover)').matches){
+    m.addEventListener('mousemove',function(e){var r=m.getBoundingClientRect();gsap.to(m,{x:(e.clientX-r.left-r.width/2)*.12,y:(e.clientY-r.top-r.height/2)*.3,duration:.3})});
+    m.addEventListener('mouseleave',function(){gsap.to(m,{x:0,y:0,duration:.8,ease:'elastic.out(1,.4)'})});
+  }
+  if(document.fonts)document.fonts.ready.then(function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>
