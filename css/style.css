@@ -224,7 +224,7 @@ circle.s{stroke:var(--muted);stroke-width:1.5}
 /* Experience */
 .role{padding:28px 0;border-top:1px solid var(--line)}
 .role:first-child{padding-top:0;border-top:0}
-.role:last-child{padding-bottom:0}
+.role:last-of-type{padding-bottom:0}
 .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px}
 .role h3{font-size:22px}
 .when{color:var(--muted);font-variant-numeric:tabular-nums}
@@ -258,3 +258,18 @@ circle.s{stroke:var(--muted);stroke-width:1.5}
 .links a:hover{background:var(--grad)}
 .foot{margin-top:clamp(48px,6vw,72px);padding-top:24px;border-top:1px solid var(--line);color:#b5b5bf}
 .locked{overflow:hidden}
+
+/* Parts that only exist while animations run (added by main.js) */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .04em .14em;margin:-.08em -.04em -.14em}
+.w>span{display:inline-block}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:0 50%}
+.track{display:none}
+@media(min-width:861px){
+  .roles{position:relative}
+  .track{display:block;position:absolute;top:8px;bottom:0;left:-28px;width:2px;background:var(--line);border-radius:2px}
+  .track i{display:block;height:100%;background:linear-gradient(var(--g1),var(--g2));border-radius:2px;transform-origin:50% 0}
+  .motion .role{position:relative;z-index:1}
+  .motion .role::before{content:"";position:absolute;z-index:1;top:36px;left:-33px;box-sizing:border-box;width:12px;height:12px;background:var(--bg);border:2px solid var(--line);border-radius:50%;transition:background .3s,border-color .3s}
+  .motion .role:first-child::before{top:8px}
+  .motion .role.reached::before{background:var(--accent);border-color:var(--accent)}
+}
