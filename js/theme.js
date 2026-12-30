@@ -8,7 +8,7 @@
 
   function apply(theme) {
     root.setAttribute('data-theme', theme);
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0a0a0b' : '#fcfbfd';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0a0a0b' : '#e4eef9';
     var btn = document.querySelector('.theme-btn');
     if (btn) btn.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' theme');
   }
