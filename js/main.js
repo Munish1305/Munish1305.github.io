@@ -4,11 +4,11 @@
   var top = document.querySelector('.top');
   var menuBtn = document.querySelector('.menu-btn');
 
-  // Years of experience: 7 months as an intern (Jan to Jul 2024), then full time from Sep 2024
+  // Years of experience: full time from Sep 2024, internship not counted
   var years = document.querySelector('[data-years]');
   if (years) {
     var now = new Date();
-    var months = 7 + (now.getFullYear() - 2024) * 12 + (now.getMonth() - 8) + 1;
+    var months = (now.getFullYear() - 2024) * 12 + (now.getMonth() - 8) + 1;
     years.textContent = (Math.floor(months / 1.2) / 10).toFixed(1);
   }
 
