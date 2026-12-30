@@ -172,6 +172,9 @@ circle.s{stroke:var(--muted);stroke-width:1.5}
 .org{margin-top:4px;color:var(--accent);font-weight:500}
 .role ul{display:grid;gap:8px;margin-top:16px;padding-left:1.15em;list-style:disc;color:var(--muted)}
 .role li::marker{color:var(--accent)}
+.about-role{margin-top:14px;max-width:42em}
+.used{margin-top:18px;color:var(--muted);font-size:16px}
+.used strong{color:var(--ink);font-weight:600}
 
 /* Education */
 .learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}

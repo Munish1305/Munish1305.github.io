@@ -62,11 +62,11 @@
   list.parentNode.addEventListener('mouseenter', function () { gsap.to(strip, { timeScale: 0, duration: .4 }); });
   list.parentNode.addEventListener('mouseleave', function () { gsap.to(strip, { timeScale: 1, duration: .4 }); });
 
-  // Content rises in once
-  gsap.set('.card, .rows > div, .role, .jobs > div', { autoAlpha: 0, y: 20 });
+  // Content rises in once. It is never hidden, so a slow device can't show a blank section.
+  gsap.set('.card, .rows > div, .role, .jobs > div', { y: 20 });
   ScrollTrigger.batch('.card, .rows > div, .role, .jobs > div', {
     start: 'top 92%', once: true,
-    onEnter: function (els) { gsap.to(els, { autoAlpha: 1, y: 0, duration: .6, stagger: .07, ease: 'power3.out' }); }
+    onEnter: function (els) { gsap.to(els, { y: 0, duration: .6, stagger: .07, ease: 'power3.out' }); }
   });
 
   // Easing curve: the dot follows the line it describes
