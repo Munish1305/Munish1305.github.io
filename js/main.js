@@ -4,6 +4,14 @@
   var top = document.querySelector('.top');
   var menuBtn = document.querySelector('.menu-btn');
 
+  // Years of experience: 7 months as an intern (Jan to Jul 2024), then full time from Sep 2024
+  var years = document.querySelector('[data-years]');
+  if (years) {
+    var now = new Date();
+    var months = 7 + (now.getFullYear() - 2024) * 12 + (now.getMonth() - 8) + 1;
+    years.textContent = (Math.floor(months / 1.2) / 10).toFixed(1);
+  }
+
   // Phone menu
   function menu(open) {
     top.classList.toggle('open', open);
@@ -92,10 +100,10 @@
 
   // Counters run up once when they come into view; the final numbers are already in the page
   document.querySelectorAll('[data-count]').forEach(function (el) {
-    var end = +el.textContent, n = { v: 0 };
+    var end = +el.textContent, dp = el.textContent.indexOf('.') > 0 ? 1 : 0, n = { v: 0 };
     gsap.to(n, {
-      v: end, duration: 1.4, ease: 'power2.out', snap: 'v',
-      onUpdate: function () { el.textContent = n.v; },
+      v: end, duration: 1.4, ease: 'power2.out', snap: { v: dp ? 0.1 : 1 },
+      onUpdate: function () { el.textContent = n.v.toFixed(dp); },
       scrollTrigger: { trigger: el, start: 'top 90%', once: true }
     });
   });
