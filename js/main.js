@@ -8,11 +8,30 @@
   function menu(open) {
     top.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    document.documentElement.classList.toggle('locked', open);
   }
   menuBtn.addEventListener('click', function () { menu(!top.classList.contains('open')); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && top.classList.contains('open')) { menu(false); menuBtn.focus(); }
   });
+
+  // A menu left open on a phone closes when the window grows to the desktop menu
+  matchMedia('(min-width:901px)').addEventListener('change', function () { menu(false); });
+
+  // Menu shows which section is on screen
+  var links = [].slice.call(document.querySelectorAll('.top nav a'));
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) {
+        var on = a.hash === '#' + e.target.id;
+        a.classList.toggle('here', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('#home, main section, #contact').forEach(function (s) { spy.observe(s); });
 
   // Smooth scrolling lives here, not in CSS: CSS smooth scrolling fights ScrollTrigger's refresh.
   document.querySelectorAll('.top a, .cta a[href^="#"]').forEach(function (a) {
@@ -30,13 +49,15 @@
   var canvas = document.querySelector('.canvas');
   var blocks = canvas.querySelectorAll('.b');
   var sel = canvas.querySelector('.sel');
-  var at = 0, hovering = false;
+  var at = 0, hovering = false, rename;
   function select(i) {
     var b = blocks[at = i];
     sel.style.transform = 'translate(' + b.offsetLeft + 'px,' + b.offsetTop + 'px)';
     sel.style.width = b.offsetWidth + 'px';
     sel.style.height = b.offsetHeight + 'px';
-    sel.firstChild.textContent = b.dataset.label;
+    // Rename the label halfway through the move, so it matches the block it is over
+    clearTimeout(rename);
+    rename = setTimeout(function () { sel.firstChild.textContent = b.dataset.label; }, sel.firstChild.textContent ? 280 : 0);
   }
   select(0);
   canvas.classList.add('ready');
@@ -63,10 +84,20 @@
   list.parentNode.addEventListener('mouseleave', function () { gsap.to(strip, { timeScale: 1, duration: .4 }); });
 
   // Content rises in once. It is never hidden, so a slow device can't show a blank section.
-  gsap.set('.card, .rows > div, .role, .jobs > div', { y: 20 });
-  ScrollTrigger.batch('.card, .rows > div, .role, .jobs > div', {
+  gsap.set('.card, .rows > div, .role, .jobs > div, .tiles > div', { y: 20 });
+  ScrollTrigger.batch('.card, .rows > div, .role, .jobs > div, .tiles > div', {
     start: 'top 92%', once: true,
     onEnter: function (els) { gsap.to(els, { y: 0, duration: .6, stagger: .07, ease: 'power3.out' }); }
+  });
+
+  // Counters run up once when they come into view; the final numbers are already in the page
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var end = +el.textContent, n = { v: 0 };
+    gsap.to(n, {
+      v: end, duration: 1.4, ease: 'power2.out', snap: 'v',
+      onUpdate: function () { el.textContent = n.v; },
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+    });
   });
 
   // Easing curve: the dot follows the line it describes
