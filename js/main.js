@@ -1,4 +1,3 @@
-// Shared by the main page and every case study page.
 (function () {
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var animate = window.gsap && window.ScrollTrigger && !reduced;
@@ -26,7 +25,7 @@
     });
   });
 
-  // The menu (and the contents list on case studies) shows which section is on screen
+  // The menu shows which section is on screen
   function spy(links, sections) {
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -40,8 +39,7 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     sections.forEach(function (s) { seen.observe(s); });
   }
-  if (one('#home')) spy(all('.pill nav a, .dock a'), all('#home, main > section, #contact'));
-  else spy(all('.toc a'), all('article section'));
+  spy(all('.pill nav a, .dock a'), all('#home, main > section, #contact'));
 
   // Hero: the editor's selection frame moves from block to block
   var canvas = one('.canvas'), blocks = all('.canvas .b'), sel = one('.sel'), at = 0, hovering = false, rename;
@@ -97,7 +95,7 @@
     yPercent: 115, duration: .8, stagger: .05, ease: 'power4.out',
     onComplete: function () { title.innerHTML = plain; title.removeAttribute('aria-label'); }
   });
-  gsap.from('.intro > :not(h1), .case-head > :not(h1)', { y: 18, autoAlpha: 0, duration: .7, delay: .35, stagger: .09, ease: 'power3.out' });
+  gsap.from('.intro > :not(h1)', { y: 18, autoAlpha: 0, duration: .7, delay: .35, stagger: .09, ease: 'power3.out' });
 
   if (canvas) {
     gsap.from(canvas, { y: 24, autoAlpha: 0, duration: .9, delay: .2, ease: 'power3.out' });
@@ -117,17 +115,28 @@
   }
 
   // Content rises in once. It is never hidden, so a slow device can't show a blank section.
-  var rising = all('main h2, .split > h3, .group, .big, .more > p, .stats > div, .card, .facts > div, .rows > div, .role, .jobs > div, .learn > div, .case section > :not(h2), .next > *, .contact h2, .mail, .foot-cols > *');
+  var rising = all('main h2, .split > h3, .big, .more > p, .stats > div, .card, .facts > div, .rows > div, .role, .jobs > div, .learn > div, .contact h2, .mail, .foot-cols > *');
   gsap.set(rising, { y: 28 });
   ScrollTrigger.batch(rising, {
     start: 'top 94%', once: true,
     onEnter: function (els) { gsap.to(els, { y: 0, duration: .7, stagger: .07, ease: 'power3.out', clearProps: 'transform' }); }
   });
 
-  // Project images drift and settle inside their frame while the page scrolls
-  all('.art img').forEach(function (img) {
-    gsap.fromTo(img, { scale: 1.1, yPercent: -3 }, { scale: 1.02, yPercent: 1, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+  // Project illustrations drift inside their frame while the page scrolls
+  all('.art svg').forEach(function (svg) {
+    gsap.fromTo(svg, { y: 12 }, { y: -12, ease: 'none', scrollTrigger: { trigger: svg.parentNode, start: 'top bottom', end: 'bottom top', scrub: .6 } });
   });
+
+  // Animation curve card: the dot follows the line it describes
+  var curve = one('.curve'), dot = one('.dot');
+  if (curve) {
+    var len = curve.getTotalLength(), pos = { t: 0 };
+    gsap.to(pos, {
+      t: 1, duration: 2.2, ease: 'power2.inOut', repeat: -1, yoyo: true, repeatDelay: .6,
+      onUpdate: function () { var p = curve.getPointAtLength(len * pos.t); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); },
+      scrollTrigger: { trigger: curve, toggleActions: 'play pause resume pause' }
+    });
+  }
 
   // Counters run up once when they come into view; the final numbers are already in the page
   all('[data-count]').forEach(function (el) {
