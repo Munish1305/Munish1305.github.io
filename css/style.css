@@ -179,9 +179,6 @@ h2{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.028em}
   .motion .role.reached::before{background:var(--accent);border-color:var(--accent)}
 }
 
-/* Parts still to be filled in */
-.add{padding:1px 7px;background:#ffe98a;color:#3a2c00;border-radius:4px;font-weight:500;font-size:.95em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-
 /* Work */
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
 .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
